@@ -1,0 +1,76 @@
+/* ==== Drivers ==== */
+const DRIVERS=[
+ {name:"Laura Salonen",city:"Helsinki",rating:4.9,img:"https://images.pexels.com/photos/7679460/pexels-photo-7679460.jpeg?auto=compress&cs=tinysrgb&w=800"},
+ {name:"Markus Koski",city:"Helsinki",rating:4.95,img:"https://images.pexels.com/photos/775358/pexels-photo-775358.jpeg?auto=compress&cs=tinysrgb&w=800"},
+ {name:"Emilia Tuomi",city:"Espoo",rating:4.92,img:"https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=800"},
+ {name:"Ville Ranta",city:"Espoo",rating:4.88,img:"https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=800"},
+ {name:"Anna Peltonen",city:"Tampere",rating:4.9,img:"https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=800"},
+ {name:"Jari Virtanen",city:"Tampere",rating:4.87,img:"https://images.pexels.com/photos/2897883/pexels-photo-2897883.jpeg?auto=compress&cs=tinysrgb&w=800"}
+];
+
+/* ==== Elements ==== */
+const wrap=document.getElementById('bookingWrap');
+const thankyou=document.getElementById('thankyou');
+const grid=document.getElementById('drivers');
+
+/* ==== Generate driver cards ==== */
+DRIVERS.forEach(d=>{
+  const el=document.createElement('div');
+  el.className='card';
+  el.innerHTML=`
+    <div class="img"><img src="${d.img}" alt="${d.name}" style="width:100%;border-radius:10px"></div>
+    <div class="p">
+      <h4>${d.name}</h4>
+      <p>${d.city} · ⭐${d.rating}</p>
+      <button class="btn-primary">Varaa</button>
+    </div>`;
+  el.querySelector('button').onclick=()=>{
+    document.getElementById('nimi').value=d.name;
+    document.getElementById('kaupunki').value=d.city;
+    toStep(2);
+  };
+  grid.appendChild(el);
+});
+
+/* ==== Stepper logic ==== */
+const steps=['s1','s2','s3'];
+function markStep(n){
+  steps.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.classList.toggle('active',(i+1)===n);
+  });
+}
+function toStep(n){
+  wrap.hidden=false;
+  document.getElementById('step1').hidden=(n!==1);
+  document.getElementById('step2').hidden=(n!==2);
+  document.getElementById('step3').hidden=(n!==3);
+  markStep(n);
+  window.scrollTo({top:wrap.offsetTop-60,behavior:'smooth'});
+}
+document.getElementById('ctaBook').onclick=()=>toStep(1);
+document.getElementById('s1').onclick=()=>toStep(1);
+document.getElementById('s2').onclick=()=>toStep(2);
+document.getElementById('s3').onclick=()=>toStep(3);
+document.getElementById('toStep3').onclick=()=>toStep(3);
+document.getElementById('back1').onclick=()=>toStep(1);
+document.getElementById('back2').onclick=()=>toStep(2);
+
+/* ==== Simulated booking flow ==== */
+document.getElementById('fPay').onsubmit=e=>{
+  e.preventDefault();
+  if(!document.getElementById('ehdot').checked){
+    alert('Hyväksy ehdot jatkaaksesi.');
+    return;
+  }
+  document.getElementById('status').textContent='Varaus lähetetty...';
+  setTimeout(()=>{
+    wrap.hidden=true;
+    thankyou.hidden=false;
+    window.scrollTo({top:0,behavior:'smooth'});
+  },1500);
+};
+document.getElementById('backHome').onclick=()=>{
+  thankyou.hidden=true;
+  window.scrollTo({top:0,behavior:'smooth'});
+};

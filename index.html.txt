@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PremiumDriver.fi — Dark Lux MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PremiumDriver<span class="gold">.fi</span></div>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted playsinline loop poster="https://images.pexels.com/photos/3754793/pexels-photo-3754793.jpeg?auto=compress&cs=tinysrgb&w=1920">
+      <source src="https://cdn.coverr.co/videos/coverr-chauffeur-opening-car-door-1080p.mp4" type="video/mp4" />
+    </video>
+    <div class="overlay">
+      <h1>Your Private Driver</h1>
+      <h2>For your own car</h2>
+      <p>People own cars — but not everyone wants to drive.<br/>
+         We bring a professional driver to your own car within minutes.</p>
+      <button id="ctaBook" class="btn-primary">Book Now</button>
+    </div>
+  </section>
+
+  <main id="bookingWrap" class="wrap" hidden>
+    <div class="stepper">
+      <div id="s1" class="step active">1 · Kuljettaja</div>
+      <div id="s2" class="step">2 · Tiedot</div>
+      <div id="s3" class="step">3 · Maksu</div>
+    </div>
+
+    <!-- Step 1 -->
+    <section id="step1">
+      <h2>Valitse kuljettaja</h2>
+      <div id="drivers" class="grid"></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section id="step2" hidden>
+      <h2>Asiakastiedot</h2>
+      <form id="fInfo">
+        <label>Kaupunki</label>
+        <select id="kaupunki" required>
+          <option value="">Valitse</option>
+          <option>Helsinki</option>
+          <option>Espoo</option>
+          <option>Tampere</option>
+        </select>
+
+        <label>Nimi</label><input id="nimi" required />
+        <label>Puhelin</label><input id="puhelin" required />
+        <label>Sähköposti</label><input id="email" type="email" required />
+
+        <label>Alku – loppu (pvm)</label>
+        <div class="grid2">
+          <input id="paivaAlku" type="date" required />
+          <input id="paivaLoppu" type="date" required />
+        </div>
+
+        <label>Lisätiedot</label>
+        <textarea id="lisatiedot" rows="3" placeholder="Osoite, porttikoodi, toiveet..."></textarea>
+
+        <div class="actions">
+          <button type="button" id="toStep3" class="btn-primary">Jatka maksuun</button>
+          <button type="button" id="back1">Takaisin</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3 -->
+    <section id="step3" hidden>
+      <h2>Ehdot & maksu</h2>
+      <form id="fPay">
+        <label><input type="checkbox" id="ehdot" /> Hyväksyn ehdot</label>
+        <div class="actions">
+          <button class="btn-primary" type="submit">Lähetä varaus</button>
+          <button type="button" id="back2">Takaisin</button>
+        </div>
+      </form>
+      <div id="status" class="status"></div>
+    </section>
+  </main>
+
+  <section id="thankyou" class="thankyou" hidden>
+    <h2>🥂 Kiitos varauksestasi!</h2>
+    <p>PremiumDriver-kuljettajasi vahvistetaan pian ja saat vahvistuksen sähköpostiisi.</p>
+    <button id="backHome" class="btn-primary">Palaa etusivulle</button>
+  </section>
+
+  <footer>
+    © 2025 PremiumDriver.fi — European Luxury Chauffeur Service
+    <a href="mailto:invest@premiumdriver.fi">Investor / Partner Contact →</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
